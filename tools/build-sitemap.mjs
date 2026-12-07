@@ -34,6 +34,7 @@ const PAGES = [
   ['/', 'index.html', '1.0'],
   ['/about/', 'about/index.html', '0.8'],
   ['/writing/', 'writing/index.html', '0.8'],
+  ['/writing/leaving-squarespace/', 'writing/leaving-squarespace/index.html', '0.7'],
   ['/writing/ai-skills/', 'writing/ai-skills/index.html', '0.7'],
   ['/writing/ai-film-three-agents/', 'writing/ai-film-three-agents/index.html', '0.7'],
   ['/writing/dont-subscribe-build-it/', 'writing/dont-subscribe-build-it/index.html', '0.7'],
