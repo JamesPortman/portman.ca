@@ -73,6 +73,7 @@ const cases = [
   ['/assets/site.css',            'FALLTHROUGH'],
   ['/writing/dont-subscribe-build-it/', 'FALLTHROUGH'],
   ['/writing/ai-skills/',         'FALLTHROUGH'],
+  ['/writing/ai-film-three-agents/', 'FALLTHROUGH'],
   ['/admin',                      'FALLTHROUGH'],
   // near-misses must NOT be captured by a prefix
   ['/no-exitful',                 'FALLTHROUGH'],
@@ -116,6 +117,7 @@ const headerCases = [
   ['/assets/site.css', true],
   ['/writing/dont-subscribe-build-it/', true],
   ['/writing/ai-skills/', true],
+  ['/writing/ai-film-three-agents/', true],
   ['/worldcuppers', true],
   ['/no-exitful', true],
   ['/terra-incognita-notes', true],
