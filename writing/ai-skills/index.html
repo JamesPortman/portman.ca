@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Skills: Best Practices for Working with LLM Agents — James Portman</title>
+<meta name="description" content="A field guide to AI agent skills and working with coding agents, compiled from Matt Pocock, Uncle Bob Martin, Dex Horthy and the Anthropic engineers who designed the skills format. Current as of December 2026." />
+<link rel="canonical" href="https://www.portman.ca/writing/ai-skills/" />
+<meta property="og:title" content="AI Skills: Best Practices for Working with LLM Agents" />
+<meta property="og:description" content="A field guide compiled from the people doing this work in public. Current as of December 2026." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://www.portman.ca/writing/ai-skills/" />
+<meta property="og:image" content="https://www.portman.ca/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AI Skills: Best Practices for Working with LLM Agents" />
+<meta name="twitter:description" content="A field guide compiled from the people doing this work in public. Current as of December 2026." />
+<meta name="twitter:image" content="https://www.portman.ca/assets/og-image.png" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<!-- Google Analytics 4 (Consent Mode v2) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+  var GA_ID='G-M173XE4X93';
+  if(window.localStorage && localStorage.getItem('pc_consent')==='granted'){gtag('consent','update',{analytics_storage:'granted'});}
+  (function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);})();
+  gtag('js', new Date());
+  gtag('config', GA_ID);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/site.css" />
+<style>
+  footer.site-foot{margin-top:40px;}
+
+  /* article head */
+  .art-wrap{max-width:760px;margin:0 auto;padding:0 28px;}
+  header.post{padding:40px 0 0;}
+  .kicker{font-family:var(--serif);font-size:13px;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink-faint);}
+  .back{display:inline-block;margin-bottom:22px;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-faint);}
+  .back:hover{color:var(--accent);}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(30px,5.2vw,46px);line-height:1.06;margin:12px 0 0;}
+  .standfirst{margin-top:20px;font-family:var(--serif);font-size:clamp(18px,2.6vw,21px);line-height:1.5;color:var(--ink-soft);}
+  .byline{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-faint);}
+  .byline b{color:var(--ink-soft);font-weight:500;}
+
+  /* contents */
+  nav.toc{margin-top:28px;padding:18px 22px;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;}
+  nav.toc .t{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:8px;}
+  nav.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:28px;}
+  nav.toc li{font-size:15px;line-height:1.5;padding:2px 0;break-inside:avoid;}
+  nav.toc a{color:var(--ink-soft);}
+  nav.toc a:hover{color:var(--accent);}
+  @media(max-width:620px){nav.toc ol{columns:1;}}
+
+  /* prose */
+  .prose{padding:40px 0;}
+  .prose p{color:var(--ink-soft);font-size:17px;margin-bottom:20px;}
+  .prose p.lead{font-family:var(--serif);font-size:21px;color:var(--ink);line-height:1.45;}
+  .prose h2{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.15;color:var(--ink);margin:48px 0 14px;scroll-margin-top:80px;}
+  .prose h3{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.2;color:var(--ink);margin:32px 0 10px;}
+  .prose h4{font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink);font-weight:600;margin:26px 0 10px;}
+  .prose strong{color:var(--ink);font-weight:600;}
+  .prose em{font-style:italic;}
+  .prose a.inline{color:var(--accent);border-bottom:1px solid var(--accent-soft);padding-bottom:1px;}
+  .prose a.inline:hover{color:var(--ink);border-color:var(--ink);}
+  .prose code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;background:var(--paper-2);border:1px solid var(--line);border-radius:2px;padding:1px 5px;color:var(--ink);overflow-wrap:anywhere;}
+  .prose ul,.prose ol{margin:0 0 20px 22px;color:var(--ink-soft);font-size:17px;}
+  .prose li{margin-bottom:10px;padding-left:4px;}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:44px 0 0;}
+
+  /* checklist */
+  .prose ul.check{list-style:none;margin-left:0;}
+  .prose ul.check li{position:relative;padding-left:30px;}
+  .prose ul.check li::before{content:"";position:absolute;left:0;top:5px;width:15px;height:15px;border:1.5px solid var(--accent-soft);border-radius:2px;}
+
+  /* credits */
+  .credits{margin-top:20px;}
+  .credits h3{margin-top:26px;}
+  .credits ul{font-size:16px;}
+  .credits .src{color:var(--ink-faint);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/">James Portman</a>
+    <div class="links">
+      <a href="/#apps">Apps</a>
+      <a href="/#media">Media</a>
+      <a href="/#paintings">Paintings</a>
+      <a class="active" href="/writing/">Writing</a>
+      <a href="/about/">About</a>
+    </div>
+  </div>
+</nav>
+
+<article>
+
+<header class="post">
+  <div class="art-wrap">
+    <a class="back" href="/writing/">← Writing</a>
+    <div class="kicker">Field guide · AI</div>
+    <h1>AI Skills: Best Practices for Working with LLM Agents</h1>
+    <p class="standfirst">A field guide compiled from the people doing this work in public. Current as of December 2026.</p>
+    <div class="byline"><b>James Portman</b> · Field guide · December 2026</div>
+
+    <nav class="toc" aria-label="Contents">
+      <div class="t">Contents</div>
+      <ol>
+        <li><a href="#what-a-skill-is">What a skill actually is</a></li>
+        <li><a href="#writing">Part 1: Writing a good skill</a></li>
+        <li><a href="#workflow">Part 2: A workflow that works</a></li>
+        <li><a href="#context">Part 3: Respect the context window</a></li>
+        <li><a href="#mindset">Part 4: The mindset</a></li>
+        <li><a href="#checklist">Quick checklist</a></li>
+        <li><a href="#credits">Credits and sources</a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<div class="prose">
+  <div class="art-wrap">
+
+    <p class="lead">AI coding agents like Claude Code, Codex and Cursor are now remarkably capable, but capability isn’t the same thing as expertise. An agent can be brilliant and still not know how <em>you</em> like things done. That’s the gap “skills” are meant to fill.</p>
+
+    <p>I’ve spent time going through the best talks and videos I could find on the subject, mostly from Matt Pocock, whose open-source skills collection is one of the most widely used, along with Dex Horthy of HumanLayer, the Anthropic engineers who designed the skills format, and Robert C. “Uncle Bob” Martin, author of <em>Clean Code</em>, who after nearly sixty years of programming has become one of the most interesting voices on working with agents. What follows is my own synthesis of what they teach. Where they disagree, or where advice has changed over time, I’ve gone with the most recent guidance. Full credits and links to every source are <a class="inline" href="#credits">at the end</a>.</p>
+
+    <h2 id="what-a-skill-is">What a skill actually is</h2>
+
+    <p>A skill is a folder. Inside it is a <code>SKILL.md</code> file with instructions, plus any templates, reference notes or scripts those instructions need. That’s really all it is, and the simplicity is deliberate. You can keep skills in Git, share them as a zip file, or pass them around a team like any other document.</p>
+
+    <p>The clever part is how an agent loads them. The agent doesn’t read every skill up front. It only sees each skill’s short name and description. When a task calls for a skill, the agent opens the full <code>SKILL.md</code>, and that file can point it to further files only if they’re needed. This “progressive disclosure” is what lets you keep a large library of skills without flooding the agent’s working memory.</p>
+
+    <p>A useful way to think about the division of labour: tools and connectors (like MCP servers) give an agent <strong>access</strong> to the outside world, while skills give it <strong>expertise</strong>, the procedures and judgment of someone who has done the job before.</p>
+
+    <h2 id="writing">Part 1: Writing a good skill</h2>
+
+    <h3>1. Decide who pulls the trigger</h3>
+
+    <p>Every skill can be invoked by you, typically by typing a slash command. You can also let the <em>model</em> decide to invoke a skill when its description seems relevant. Both choices have a cost:</p>
+
+    <ul>
+      <li><strong>Model-invoked skills</strong> add their description to every single request, which costs tokens and gives the agent one more thing to think about. They’re also unpredictable: the agent may simply not reach for the skill even when it’s the perfect fit, which means you end up testing whether it fires at the right moments.</li>
+      <li><strong>User-invoked skills</strong> keep the agent’s context lean and predictable, but they put the burden on you. The more of them you have, the more you need to know when to use each one.</li>
+    </ul>
+
+    <p>There’s no universally right answer. Matt Pocock leans heavily toward user-invoked skills because he prefers control. His skills set <code>disable-model-invocation: true</code> so the description is hidden from the agent. His very popular PR-writing skill is a notable exception that the model reliably picks up on its own. Choose deliberately, skill by skill.</p>
+
+    <h3>2. Separate the steps from the reference</h3>
+
+    <p>Most skills are made of two kinds of material:</p>
+
+    <ul>
+      <li><strong>Steps:</strong> the procedure the agent walks through.</li>
+      <li><strong>Reference:</strong> the supporting knowledge those steps need, such as a template, a definition or a checklist.</li>
+    </ul>
+
+    <p>When you write a new skill, start by asking what steps it needs, then what reference each step depends on. Keeping the two apart makes skills far easier to read and maintain.</p>
+
+    <h3>3. Keep <code>SKILL.md</code> as small as possible</h3>
+
+    <p>Every word in a skill costs tokens each time it’s used, and every extra paragraph is something to audit and maintain. The best trick for slimming a skill down is to look at its <strong>branches</strong>, the different ways it can be used. If a piece of reference material only matters in one branch, move it into its own file and leave a one-line pointer behind: <em>“If you need to write an ADR, read <code>adr-template.md</code>.”</em> The agent will only pull it in when that branch actually happens.</p>
+
+    <h3>4. Steer with “leading words”</h3>
+
+    <p>If you’ve ever written a clear instruction and watched the agent ignore it, this is the fix. Some words and phrases pack a lot of meaning into a small space, like <em>vertical slice</em>, <em>tracer bullet</em> or <em>test seam</em>. Use one consistently throughout a skill and the agent will start repeating it back to itself in its reasoning, which pulls its behaviour toward what the phrase means.</p>
+
+    <p>Agents tend to build software layer by layer: all the database work, then all the API, then all the front end. You <em>could</em> write a paragraph asking them not to. Or you can say “vertical slice,” a well-known term that triggers what the model already knows, and repeat it. You can even check whether it worked: look in the agent’s reasoning for the phrase. If it isn’t there, make your leading words stronger or more consistent.</p>
+
+    <h3>5. Split a step out when the agent rushes it</h3>
+
+    <p>Agents are goal-seekers. If a skill says “ask clarifying questions, then write a plan,” the agent tends to ask two quick questions and sprint to the plan. That’s a known weakness of built-in “plan modes.” The remedy is to split those phases into separate skills, so that while the agent is questioning you, it can’t see that a plan comes next. Hiding the next goal makes it do more work on the current one.</p>
+
+    <h3>6. Prune ruthlessly</h3>
+
+    <p>Big skills are usually a symptom of something else going wrong. Watch for:</p>
+
+    <ul>
+      <li><strong>Duplication:</strong> each piece of knowledge should live in exactly one place.</li>
+      <li><strong>Sediment:</strong> the layers that build up when several people append to a shared file and nobody dares delete anything.</li>
+      <li><strong>No-ops:</strong> instructions that look important but don’t change behaviour. Try a deletion test: if you removed this paragraph, would the agent act any differently? If not, delete it.</li>
+    </ul>
+
+    <p>People treat other people’s prose as if it were load-bearing in a way they’d never treat code. It isn’t. Language is as editable as code. A short skill is easier to compose with others, easier to security-audit, and clearer about what you actually want.</p>
+
+    <h3>7. Let skills carry scripts</h3>
+
+    <p>If you notice an agent writing the same helper script again and again, have it save that script inside the skill. Code is self-documenting, can be changed when needed, and sits on disk costing nothing until it’s used. It also makes results more consistent from one run to the next.</p>
+
+    <h2 id="workflow">Part 2: A workflow that works</h2>
+
+    <p>The skill format matters less than the process you run it through. The workflow below draws mainly on Matt Pocock’s latest setup, with ideas from Dex Horthy’s “research, plan, implement” approach and Uncle Bob’s quality checks.</p>
+
+    <h3>Align before you build</h3>
+
+    <p>Start by having the agent <strong>interview you</strong> about what you want, relentlessly, one question at a time, until you both genuinely share an understanding. (Matt’s <code>grill-me</code> and <code>grill-with-docs</code> skills do exactly this.) A few lessons on doing it well:</p>
+
+    <ul>
+      <li><strong>Treat it as a conversation, not an interview.</strong> If you’re too passive, the agent will ask hundreds of questions and the scope will balloon. If you’re too stubborn, you’ll keep debating details that only building something can settle.</li>
+      <li><strong>Keep the scope small.</strong> If the topic is too big, ask the agent to break it into smaller pieces and work through each one separately.</li>
+      <li><strong>Use your smartest model for this stage.</strong> Good questions come from the model’s broad trained knowledge, which favours big frontier models. Implementation relies more on the plan and files you hand it, so a cheaper model can often do that part.</li>
+      <li><strong>Keep a shared glossary.</strong> Matt’s skills record the project’s vocabulary in a <code>GLOSSARY.md</code> file and its key decisions in short decision records, so every future session speaks the same language. (Older versions of his skills called this file <code>CONTEXT.md</code>. It was renamed in late 2026 because “context” was too vague.)</li>
+      <li><strong>Run two sessions in parallel</strong> once you’re comfortable. While one agent thinks, answer the other.</li>
+    </ul>
+
+    <h3>Prototype when talking isn’t enough</h3>
+
+    <p>Some questions can be settled in conversation: <em>what should this page be called?</em> Others can’t: <em>how should this feel? how should this behave?</em> Those are high-fidelity questions, and the honest way to answer them is a <strong>prototype</strong>, throwaway code built to answer one question. Because code is now so cheap to produce, it’s often faster to have the agent build three rough variations, react to them, and iterate than to perfect a written spec. Keep the winning prototype on a throwaway branch so the final implementation can borrow from it. This isn’t only for visual work. A tiny interactive script that runs some tricky logic through its edge cases is a prototype too.</p>
+
+    <h3>Turn big jobs into a spec and tickets</h3>
+
+    <p>If the work fits comfortably in a single session, just implement it. If it doesn’t:</p>
+
+    <ol>
+      <li>Write a <strong>spec</strong>: the destination, describing how things will look when it’s done.</li>
+      <li>Break it into <strong>tickets</strong>: the route, where each ticket is sized to fit in one fresh session.</li>
+      <li>Do this <strong>in the same session as your interview</strong>, while all those decisions are still in the agent’s memory. Clearing first and then asking for a spec throws away your most valuable work.</li>
+    </ol>
+
+    <p>A word of caution from Uncle Bob: don’t let this become waterfall planning in a new costume. Agents love writing gorgeous, detailed plans, and those plans tend to fall apart on contact with reality. When a change costs almost nothing to make, it’s often cheaper to build a story or two, look at what you’ve got, reorganize, and go again than to plan everything up front. Keep specs light, and treat them as working documents rather than monuments. And if part of the spec is a precise description of behaviour (the “given this, when that, then this” kind of acceptance test), a human should write it. Uncle Bob found that the further a person gets from those documents, the stranger the agent-written versions become: plausible English that slowly stops making sense.</p>
+
+    <p>Then implement one ticket per fresh session. You can loop through tickets by hand, let an orchestrating agent hand each ticket to a sub-agent (Matt’s <code>implement-spec</code> skill), or, once you have the patience to set it up, use a plain script that runs the same way every time. The scripted loop is the most reliable and cheapest. The agent-run version is a good place to start.</p>
+
+    <h3>Enforce quality with checks, not just instructions</h3>
+
+    <p>Here’s a lesson Uncle Bob learned the hard way. He began by giving agents pages of rules about clean code and testing, and found they treated those rules the way the pirates treat their code in <em>Pirates of the Caribbean</em>: “more like guidelines.” Long instructions get lost in the middle of a growing conversation. Automated checks don’t. They run every time and can’t be talked around. So keep your instructions short, and let tools hold the line:</p>
+
+    <ul>
+      <li><strong>Unit tests</strong> work like double-entry bookkeeping. The agent has to say everything twice, once in code and once in a test, and you can watch it notice a broken test and change course.</li>
+      <li><strong>A complexity-and-coverage score</strong> (he uses an old metric called CRAP, which flags functions that are both complicated and poorly tested) keeps the mess from piling up.</li>
+      <li><strong>Mutation testing</strong> deliberately breaks the code in small ways and expects a test to fail each time. Ordinary coverage only tells you code <em>ran</em>. This tells you it’s actually <em>tested</em>. It was too slow and tedious for humans, but agents don’t mind boring work.</li>
+      <li><strong>Dependency rules</strong>: a simple file saying which parts of the system may depend on which, checked automatically, keeps the architecture from quietly rotting.</li>
+    </ul>
+
+    <p>This matters because messy code hurts agents too. As the mess grows, they slow down, break one thing while fixing another, and go in circles, just as people do. Clean structure is how you keep them productive.</p>
+
+    <h3>Review with fresh eyes</h3>
+
+    <p>Agents are poor critics of code they’ve just written. They wrote it, so it looks fine to them. Do code review in a <strong>separate, fresh sub-agent</strong>, and review on two axes: does the work match the original spec, and does it meet your project’s coding standards?</p>
+
+    <h3>Ask for evidence, not reassurance</h3>
+
+    <p>Without prompting, an agent will happily say “that should work, I’ve read the code.” Ask for <strong>before-and-after evidence</strong> instead: a test run, a screenshot, real output. A good pull-request description also states two things a reviewer needs most:</p>
+
+    <ul>
+      <li><strong>Merge danger:</strong> is this a <em>two-way door</em> (easy to revert) or a <em>one-way door</em> (it deletes data, costs money, or does something out in the world)?</li>
+      <li><strong>Blast radius:</strong> how much could this change affect?</li>
+    </ul>
+
+    <p>A small blast radius on a two-way door needs only a light review. A one-way door deserves your full attention.</p>
+
+    <h3>Review one level above the code</h3>
+
+    <p>As agents write more of the code, reading every line becomes the bottleneck. Uncle Bob now says he never sees about 95% of the code his agents write. Instead, he reviews the <em>structure</em>: a live, clickable architecture diagram that flags complicated, untested or badly wired parts in red, and lets him drill down to the actual code when something looks wrong. You don’t need his exact tool to borrow the idea. Spend your review time on how the system is divided up, which parts depend on which, and whether the parts that change often are kept apart from the parts that don’t. Whatever you skip reading, the responsibility stays with you. As he puts it, agents can’t be responsible for anything. Only people can.</p>
+
+    <h3>Hold regular retrospectives</h3>
+
+    <p>Agents rarely complain. They push through broken tools and missing information and still deliver something, so problems go unnoticed. Every so often, have an agent review a sample of past sessions, especially ones that went sideways, and suggest improvements: missing automated checks, confusing navigation, stale instructions, wasted tokens, tools the agent couldn’t reach. Matt’s <code>retro</code> skill does this. Keep a human in charge, though. Read the suggestions with your own judgment, and resist automating the fixes, or the agent will chase false positives in circles.</p>
+
+    <h2 id="context">Part 3: Respect the context window</h2>
+
+    <p>Every source I reviewed agrees that an agent’s working memory, its context window, is the single most important thing to manage.</p>
+
+    <ul>
+      <li><strong>There is a “smart zone” and a “dumb zone.”</strong> As a conversation grows, quality drops: attention degrades and odd mistakes creep in. Estimates differ by model and task. Dex Horthy suggests diminishing returns after roughly 40% of the window, and Matt Pocock puts the edge somewhere around 120,000–140,000 tokens on current models. Learn where it is for your tools and plan your sessions to finish before it.</li>
+      <li><strong>Better tokens in, better tokens out.</strong> The model’s next move depends only on what’s already in the conversation. Wrong information is worst, missing information is next, and plain noise after that. Even the <em>trajectory</em> matters: a long thread of mistakes and corrections teaches the agent to expect more mistakes. Sometimes the best move is to start fresh.</li>
+      <li><strong>Compact on purpose.</strong> Before you hit the wall, have the agent write a short handoff document: what you’re doing, what’s been decided, and the exact files and lines that matter. Start the next session from that.</li>
+      <li><strong>Use sub-agents to protect context, not to role-play.</strong> A sub-agent isn’t a “front-end developer” persona. It’s a clean context window you send off to search, read or review, which returns only a short answer.</li>
+      <li><strong>Prefer fresh research to stale documentation.</strong> Written docs drift out of date and end up as the least truthful part of a codebase. Having the agent research what the code actually does, at the moment you need it, is often more reliable.</li>
+      <li><strong>Every skill you add costs something.</strong> Loading many skills you haven’t read, all at once, overloads the agent. That’s how you end up in “skill hell.”</li>
+    </ul>
+
+    <h2 id="mindset">Part 4: The mindset</h2>
+
+    <p><strong>Don’t outsource the thinking.</strong> AI amplifies the thinking you bring, or the lack of it. A bad line of code is one bad line. A bad line in a plan can become a hundred bad lines of code, and a misunderstanding in the research can send the whole effort the wrong way. Put your attention where it has the most leverage: the research and the plan.</p>
+
+    <p><strong>You are the strategist.</strong> Agents are trained to solve the task in front of them. Software designer John Ousterhout’s term for that behaviour in a human developer is a “tactical tornado”: fast, productive, and leaving a mess behind. Agents won’t spontaneously insist on refactoring or care about the long-term health of a project. But tell them you care about it, and they turn out to be very good at it.</p>
+
+    <p><strong>Give agents your values, not your rituals.</strong> Many good human habits exist because of human limits. We keep functions tiny and write tests one line at a time because we can only hold a handful of things in our heads at once. Agents have a far larger working memory, so Uncle Bob lets them write a function and then its test, and he has loosened his size limits. What he hasn’t loosened is what those habits protect: tested code, clean structure, sensible boundaries. In his words, imposing a human <em>discipline</em> on an agent is probably a mistake. Imposing human <em>values</em> is not.</p>
+
+    <p><strong>Trust one good agent before you build a factory.</strong> It’s tempting to build an assembly line of specialist agents for specifying, coding, reviewing and testing, each handing off to the next. Uncle Bob built exactly that, then noticed he never used it himself. He’d been building it by talking to a single agent that argued with him like a seasoned senior engineer. His own conclusion was that the elaborate harness made a capable agent act like “a menial slave,” and he went back to one trusted agent plus good checks and good visibility. Sub-agents are still worth using to keep context small (see <a class="inline" href="#context">Part 3</a>). Just don’t confuse more moving parts with more quality.</p>
+
+    <p><strong>The fundamentals still matter.</strong> Good names, clear boundaries, small, well-tested pieces: none of that has stopped mattering, because those are the ways we organize complexity so it can be understood, and that now includes understanding by AI models. Uncle Bob’s warning to anyone ready to throw those rules out: you’ll be picking them back up off the floor within a year.</p>
+
+    <p><strong>Keep learning the craft yourself.</strong> You can’t spot an agent going wrong unless you’ve been there. Uncle Bob recognizes trouble because he sees the agent <em>thrashing</em>, a struggle he’s lived through himself. His advice to newcomers is to write real code by hand for a good while, read the classic books on software design, and even spend time working <em>as</em> an agent would, taking small tasks under the same automated checks, before directing agents of your own.</p>
+
+    <p><strong>Read a skill before you use it.</strong> It’s tempting to install dozens of popular skills and hope for the best. Instead, choose a small set you understand, put yourself in the driver’s seat, and use skills to encode <em>your</em> repeatable process, not to hand your judgment over to a framework.</p>
+
+    <p><strong>Build your project so a newcomer can find their way.</strong> Every agent session starts with no memory, like a new hire on their first day. The things that have always made a project easy to join, such as clear structure, good names, automated checks and a shared vocabulary, are exactly what make agents effective.</p>
+
+    <p><strong>Get your reps in.</strong> There’s no perfect prompt and no silver bullet. Pick one tool, use it a lot, and learn by getting it wrong: sometimes doing too much process, sometimes too little. Changing a button colour needs a quick chat. A multi-week feature needs research, a spec and tickets.</p>
+
+    <p><strong>Let skills compound.</strong> The bigger promise of skills is a shared, growing body of know-how. When you or your agent figure out a better way of doing something, write it into a skill. Then every future session, and everyone on your team, starts from that better place.</p>
+
+    <h2 id="checklist">Quick checklist</h2>
+
+    <h4>When writing a skill</h4>
+    <ul class="check">
+      <li>Have I decided whether it’s user-invoked or model-invoked, and why?</li>
+      <li>Are the steps and the reference material clearly separated?</li>
+      <li>Is reference material that only one branch needs moved into its own file?</li>
+      <li>Have I picked a few leading words and used them consistently?</li>
+      <li>Should any step be split into its own skill so the agent doesn’t rush it?</li>
+      <li>Have I deleted duplication, sediment and no-ops?</li>
+      <li>Have repeated scripts been saved inside the skill?</li>
+    </ul>
+
+    <h4>When using skills</h4>
+    <ul class="check">
+      <li>Did I align with the agent (interview or “grill”) before building?</li>
+      <li>Did I prototype the questions that talking couldn’t answer?</li>
+      <li>Is each work session sized to stay in the smart zone?</li>
+      <li>Was the plan or spec written while the decisions were still in context?</li>
+      <li>Are tests, complexity limits and dependency rules checked automatically, rather than just asked for?</li>
+      <li>Did a human write the acceptance criteria that matter most?</li>
+      <li>Was the work reviewed by a fresh sub-agent against the spec and standards?</li>
+      <li>Have I reviewed the structure, even where I didn’t read every line?</li>
+      <li>Did the agent show evidence, merge danger and blast radius?</li>
+      <li>Have I run a retrospective on recent sessions lately?</li>
+    </ul>
+
+    <h2 id="credits">Credits and sources</h2>
+
+    <div class="credits">
+      <p>This article is my own summary and interpretation. All of the original ideas belong to the creators below, and I’d encourage you to watch their videos in full.</p>
+
+      <h3>Matt Pocock</h3>
+      <p class="src"><a class="inline" href="https://aihero.dev" target="_blank" rel="noopener">AI Hero</a> · <a class="inline" href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a></p>
+      <ul>
+        <li><a class="inline" href="https://www.youtube.com/watch?v=M6mYodf0dJM" target="_blank" rel="noopener">mattpocock/skills: A complete AI Coding workflow, end-to-end</a> (July 16, 2026)</li>
+        <li><a class="inline" href="https://www.youtube.com/watch?v=BsJGo1wFTvQ" target="_blank" rel="noopener">New Skills! v1.3 brings /pr, /implement-spec, and /retro</a> (October 5, 2026)</li>
+        <li><a class="inline" href="https://www.youtube.com/watch?v=UNzCG3lw6O0" target="_blank" rel="noopener">Building Great Agent Skills: The Missing Manual</a> (AI Engineer World’s Fair 2026, published on the AI Engineer channel, June 29, 2026)</li>
+        <li><a class="inline" href="https://www.youtube.com/watch?v=UzMNBN6xLLA" target="_blank" rel="noopener">9 Things People Get Wrong With My /grill-* skills</a> (May 25, 2026)</li>
+        <li><a class="inline" href="https://www.youtube.com/watch?v=n0VhIVtviC0" target="_blank" rel="noopener">Don’t waste time on specs: /prototype instead</a> (July 23, 2026)</li>
+        <li><a class="inline" href="https://www.youtube.com/watch?v=32LyZyFQhCQ" target="_blank" rel="noopener">Framework Hell, Tutorial Hell... now Skill Hell</a> (July 17, 2026)</li>
+        <li><a class="inline" href="https://www.youtube.com/watch?v=y81cjELJMI0" target="_blank" rel="noopener">Your skills are WAY TOO LONG</a> (October 13, 2026)</li>
+        <li><a class="inline" href="https://www.youtube.com/watch?v=9uSygtI-6lw" target="_blank" rel="noopener">Tell your agents to CARE about the codebase</a> (October 13, 2026)</li>
+        <li><a class="inline" href="https://www.youtube.com/watch?v=Vo33extKAeA" target="_blank" rel="noopener">Your agent is a tactical tornado</a> (October 16, 2026)</li>
+      </ul>
+
+      <h3>Robert C. “Uncle Bob” Martin</h3>
+      <ul>
+        <li><a class="inline" href="https://www.youtube.com/watch?v=zcLPGC-tvgk" target="_blank" rel="noopener">LIVE: Uncle Bob on Software Fundamentals in the Age of AI</a> (interviewed by Matt Pocock, August 19, 2026)</li>
+        <li><a class="inline" href="https://www.youtube.com/watch?v=5kCISBJwoZo" target="_blank" rel="noopener">Uncle Bob: Why I Stopped Reading Code and Building Harnesses</a> (Hangar DX podcast by Aviator, hosted by Ankit Jain, September 24, 2026)</li>
+      </ul>
+
+      <h3>Dex Horthy (HumanLayer)</h3>
+      <ul>
+        <li><a class="inline" href="https://www.youtube.com/watch?v=rmvDxxNubIg" target="_blank" rel="noopener">No Vibes Allowed: Solving Hard Problems in Complex Codebases</a> (AI Engineer Code Summit 2025, December 2, 2025)</li>
+      </ul>
+
+      <h3>Barry Zhang and Mahesh Murag (Anthropic)</h3>
+      <ul>
+        <li><a class="inline" href="https://www.youtube.com/watch?v=CEvIs9y1uog" target="_blank" rel="noopener">Don’t Build Agents, Build Skills Instead</a> (AI Engineer Code Summit 2025, December 8, 2025)</li>
+      </ul>
+
+      <p><strong>Ideas these creators credit to others:</strong> Ryan Singer’s <em>Shape Up</em> (high- and low-fidelity questions), John Ousterhout’s <em>A Philosophy of Software Design</em> (tactical vs. strategic programming, the “tactical tornado”), Eric Evans’s <em>Domain-Driven Design</em> (shared domain language), Martin Fowler (“semantic diffusion”), and a “show-me” skill for visual explanations, which inspired Matt Pocock’s PR skill.</p>
+    </div>
+
+  </div>
+</div>
+
+</article>
+
+<footer class="site-foot">
+  <div class="wrap">© 2026 James Portman</div>
+</footer>
+
+<div id="consent-banner" class="consent" hidden>
+  <p>Visits are counted without cookies. Google Analytics cookies are only set if you accept.</p>
+  <div class="consent-btns">
+    <button id="consent-decline" type="button">Decline</button>
+    <button id="consent-accept" type="button">Accept</button>
+  </div>
+</div>
+<script>
+  (function(){
+    var b=document.getElementById('consent-banner');
+    var stored=window.localStorage&&localStorage.getItem('pc_consent');
+    var gaReady=(typeof GA_ID!=='undefined')&&GA_ID.indexOf('XXXX')===-1;
+    if(!stored&&gaReady){b.hidden=false;}
+    document.getElementById('consent-accept').addEventListener('click',function(){
+      try{localStorage.setItem('pc_consent','granted');}catch(e){}
+      if(window.gtag)gtag('consent','update',{analytics_storage:'granted'});
+      b.hidden=true;
+    });
+    document.getElementById('consent-decline').addEventListener('click',function(){
+      try{localStorage.setItem('pc_consent','denied');}catch(e){}
+      b.hidden=true;
+    });
+  })();
+</script>
+<script src="/assets/track.js?v=1" defer></script>
+</body>
+</html>
