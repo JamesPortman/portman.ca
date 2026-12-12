@@ -66,3 +66,14 @@ footer.site-foot{background:var(--ink);color:#9b948a;padding:20px 0;font-size:12
 .consent button{font-family:var(--sans);font-size:13px;letter-spacing:0.02em;padding:8px 16px;border-radius:3px;cursor:pointer;border:1px solid #5a554d;background:transparent;color:var(--paper);}
 .consent button#consent-accept{background:var(--accent);border-color:var(--accent);color:var(--paper-2);}
 .consent[hidden]{display:none;}
+
+/* Toptal badge, in every page's footer: Toptal's own snippet, scoped under #toptal-badge so its
+   class names can't collide with the site's. proxima-nova is Toptal's Adobe Fonts face; Arial stands in. */
+#toptal-badge{margin-top:40px;font-family:proxima-nova,Arial,sans-serif;--tt-hex:polygon(50% 0,100% 24%,100% 76%,50% 100%,0 76%,0 24%);}
+#toptal-badge .tt-hex{display:inline-block;background:#25a9ef;padding:6px;clip-path:var(--tt-hex);}
+#toptal-badge .tt-in{width:200px;padding:24px 0 40px;display:flex;flex-direction:column;align-items:center;gap:8px;color:#204ecf;text-align:center;background:radial-gradient(circle at 20% -10%,#00c3ff -80%,#fff 30%),radial-gradient(circle at -20% 20%,#00c3ff -80%,#fff 30%),radial-gradient(circle at 70% 100%,#00c3ff -80%,#fff 30%),radial-gradient(circle at 120% 80%,#00c3ff -80%,#fff 30%);background-blend-mode:multiply;clip-path:var(--tt-hex);box-shadow:0 28px 50px rgba(6,30,96,.35);}
+#toptal-badge .tt-title{margin:0;font-family:inherit;font-size:19px;font-weight:700;line-height:1;}
+#toptal-badge .tt-rule{width:120px;height:1px;background:#25a9ef;}
+#toptal-badge .tt-by{font-size:16px;margin-bottom:-6px;}
+#toptal-badge .tt-btn{display:inline-flex;align-items:center;justify-content:center;padding:4px 20px;border-radius:6px;background:#296bff;color:#fff;font-size:16px;font-weight:500;text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:2px;}
+footer.site-foot #toptal-badge{margin:8px 0 20px;letter-spacing:normal;line-height:normal;}
